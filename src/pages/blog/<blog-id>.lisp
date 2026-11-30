@@ -53,7 +53,6 @@
                        :id "like-button" :n-scope t
                        :data-action (get-likes :blog-id blog-id)
                        :n-on-init (squish "
-                                    const { action } = $el.dataset;
                                     const io = new IntersectionObserver((es) => {
                                       if (es[0].isIntersecting) {
                                         io.disconnect();
@@ -85,7 +84,7 @@
                :n-scope t :data-action (add-like) :data-blog-id blog-id
                (~like-button
                  :likes (fetch-blog-likes blog-id)
-                 :n-on-click "const { action, blogId } = $dataset(); $post(action, { blogId })"
+                 :n-on-click "$post(action, { blogId })"
                  :n-bind-class.is-fetching "$fetching"
                  :n-bind-disabled "$fetching"))))))))
 
