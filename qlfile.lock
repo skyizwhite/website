@@ -14,6 +14,10 @@
  (:class qlot/source/ql:source-ql
   :initargs (:%version :latest)
   :version "ql-2026-01-01"))
+("http-body" .
+ (:class qlot/source/git:source-git
+  :initargs (:remote-url "https://github.com/skyizwhite/http-body.git" :ref "04bac72a6ce972f246b3fff65accc5f100adf853")
+  :version "git-04bac72a6ce972f246b3fff65accc5f100adf853"))
 ("hsx" .
  (:class qlot/source/git:source-git
   :initargs (:remote-url "https://github.com/skyizwhite/hsx.git")

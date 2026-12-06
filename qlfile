@@ -1,6 +1,7 @@
 ql ningle
 ql clack
 ql lack
+git http-body https://github.com/skyizwhite/http-body.git :ref 04bac72a6ce972f246b3fff65accc5f100adf853
 git hsx https://github.com/skyizwhite/hsx.git
 git ningle-fbr https://github.com/skyizwhite/ningle-fbr.git
 git ningle-actions https://github.com/skyizwhite/ningle-actions.git
