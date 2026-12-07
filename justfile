@@ -40,7 +40,12 @@ fonts:
 
 # Build the CSS and start the server in development mode (Hunchentoot, localhost:3000)
 dev: build
-    @qlot exec sbcl --non-interactive --eval '(ql:quickload :website :silent t)' --eval '(website:start)' --eval '(handler-case (loop (sleep 3600)) (sb-sys:interactive-interrupt () (website:stop) (uiop:quit 0)))'
+    #!/usr/bin/env bash
+    set -euo pipefail
+    mise run redis > /dev/null 2>&1 &
+    REDIS_PID=$!
+    trap "kill $REDIS_PID 2> /dev/null || true" SIGINT SIGTERM EXIT
+    qlot exec sbcl --non-interactive --eval '(ql:quickload :website :silent t)' --eval '(website:start)' --eval '(handler-case (loop (sleep 3600)) (sb-sys:interactive-interrupt () (website:stop) (uiop:quit 0)))'
 
 # Remove the bin directory and clean up generated files
 clean:
