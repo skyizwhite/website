@@ -65,4 +65,4 @@
 ("koya-sdk" .
  (:class qlot/source/git:source-git
   :initargs (:remote-url "https://github.com/skyizwhite/koya")
-  :version "git-8448cd0a620b88fb27876d86f7fd28db0683e49f"))
+  :version "git-8379b2326ebcd808ca30df55f484458331a01d0e"))
