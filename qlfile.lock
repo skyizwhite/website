@@ -14,6 +14,10 @@
  (:class qlot/source/ql:source-ql
   :initargs (:%version :latest)
   :version "ql-2026-11-29"))
+("woo" .
+ (:class qlot/source/git:source-git
+  :initargs (:remote-url "https://github.com/fukamachi/woo.git")
+  :version "git-51b8cb2653116cd05f6a8d0029719ce6ce106711"))
 ("http-body" .
  (:class qlot/source/git:source-git
   :initargs (:remote-url "https://github.com/skyizwhite/http-body.git" :ref "30fe9ebe96fa43a393378eff86e1b5bccdf14950")

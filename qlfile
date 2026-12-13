@@ -1,6 +1,7 @@
 ql ningle
 ql clack
 ql lack
+git woo https://github.com/fukamachi/woo.git
 git http-body https://github.com/skyizwhite/http-body.git :ref 30fe9ebe96fa43a393378eff86e1b5bccdf14950
 git hsx https://github.com/skyizwhite/hsx.git
 git ningle-fbr https://github.com/skyizwhite/ningle-fbr.git
