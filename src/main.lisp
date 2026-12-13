@@ -56,6 +56,12 @@
            (t (format *error-output* "~&Unknown command: ~a~%" command)
               2)))))
 
+(defun add-woo-handler-nickname ()
+  (let ((nicknames (package-nicknames :woo)))
+    (unless (member "CLACK/HANDLER/WOO" nicknames :test #'string=)
+      (rename-package :woo :woo (cons "CLACK/HANDLER/WOO" nicknames)))))
+
 (defun save-executable (path)
   (setf ironclad::*os-prng-stream* nil)
+  (add-woo-handler-nickname)
   (sb-ext:save-lisp-and-die path :executable t :toplevel #'main :save-runtime-options t))
