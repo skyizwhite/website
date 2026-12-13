@@ -27,10 +27,9 @@
             (hsx (link :rel "stylesheet" :href (asset-path *fonts-css* :bust nil))))
        (script :src (asset-path "js/nagi.min.js") :defer t)
        (~metadata))
-     (body :class (clsx "min-h-[100svh] flex flex-col antialiased bg-base text-fg"
+     (body :class (clsx "shell min-h-[100svh] flex flex-col antialiased bg-base text-fg"
                         "selection:bg-ink-900 selection:text-invert")
        (~header)
-       (main :class "flex-1"
-         (div :class "shell pt-8 pb-16 sm:pt-20 sm:pb-32"
-           children))
+       (main :class "flex-1 pt-8 pb-16 sm:pt-20 sm:pb-32"
+         children)
        (~footer)))))

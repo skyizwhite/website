@@ -106,18 +106,18 @@
      :n-let-show "() => { open = true; document.body.style.overflow = 'hidden' }"
      :n-let-close "() => { open = false; document.body.style.overflow = '' }"
      :n-on-keydown.window "if (e.key === 'Escape') close()"
-     (header :class "sticky top-0 z-30 w-full bg-ink-0/85 backdrop-blur-xl"
-       (div :class "shell h-14 sm:h-16 flex items-center justify-between border-b border-base"
-         (div :class "flex items-center gap-4"
-           (~wordmark)
-           (and (draft-mode-p) (~draft-badge)))
-         (div :class "flex items-center"
-           (~pc-nav)
-           (button
-             :aria-label "Open menu"
-             :type "button"
-             :n-on-click "show()"
-             :class (clsx "md:hidden -mr-2 inline-flex items-center justify-center size-10"
-                          "text-subtle hover:text-fg cursor-pointer")
-             (~icon-menu :class "size-5")))))
+     (header :class (clsx "sticky top-0 z-30 h-14 sm:h-16 flex items-center justify-between"
+                          "border-b border-base bg-ink-0/85 backdrop-blur-xl")
+       (div :class "flex items-center gap-4"
+         (~wordmark)
+         (and (draft-mode-p) (~draft-badge)))
+       (div :class "flex items-center"
+         (~pc-nav)
+         (button
+           :aria-label "Open menu"
+           :type "button"
+           :n-on-click "show()"
+           :class (clsx "md:hidden -mr-2 inline-flex items-center justify-center size-10"
+                        "text-subtle hover:text-fg cursor-pointer")
+           (~icon-menu :class "size-5"))))
      (~mobile-drawer))))
