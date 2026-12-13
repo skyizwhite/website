@@ -2,6 +2,5 @@
 bin/
 assets/style/dist.css
 .env
-__pycache__/
 .redis/
 data/

@@ -5,13 +5,15 @@ style_dist := "./assets/style/dist.css"
 
 tw_platform := "linux-x64"
 
-font_venv  := "./bin/fonts-venv"
+cfs_version  := "7.6.8"
+cfs_lib      := "./bin/libcn-font-split.so"
+cfs_platform := "x86_64-unknown-linux-gnu"
 
 [private]
 default:
     @just --list
 
-# Download TailwindCSS binary and install other dependencies
+# Download TailwindCSS binary, cn-font-split library and install other dependencies
 install:
     @echo "Creating bin directory if it doesn't exist..."
     mkdir -p ./bin
@@ -20,6 +22,9 @@ install:
     @echo "Making TailwindCSS binary executable..."
     chmod +x {{ tw_bin }}
     @echo "TailwindCSS is ready in {{ tw_bin }}"
+    @echo "Downloading cn-font-split library..."
+    curl -sLo {{ cfs_lib }} https://github.com/KonghaYao/cn-font-split/releases/download/{{ cfs_version }}/libffi-{{ cfs_platform }}.so
+    @echo "cn-font-split is ready in {{ cfs_lib }}"
     @echo "Installing qlot dependencies..."
     @qlot install
 
@@ -31,12 +36,9 @@ watch:
 build:
     @{{ tw_bin }} -i {{ style_src }} -o {{ style_dist }}
 
-# Slice the source fonts in ./fonts into unicode-range subsets under ./assets/fonts
+# Split the source fonts in ./fonts into unicode-range subsets under ./assets/fonts
 fonts:
-    @test -x {{ font_venv }}/bin/python || python3 -m venv {{ font_venv }}
-    @test {{ font_venv }}/.installed -nt ./fonts/requirements.txt \
-        || ({{ font_venv }}/bin/pip install -q -r ./fonts/requirements.txt && touch {{ font_venv }}/.installed)
-    @{{ font_venv }}/bin/python ./fonts/slice.py
+    @qlot exec sbcl --non-interactive --load ./fonts/split.lisp
 
 # Build the CSS and start the server in development mode (Hunchentoot, localhost:3000)
 dev: build
