@@ -15,7 +15,7 @@
         :query-string query
         :headers (make-hash-table :test #'equal)))
 
-(deftest versioned-path-p
+(deftest versioned-path-p-test
   (testing "accepts a version query and content-hashed font files"
     (ok (versioned-path-p "/assets/style/dist.css" "v=1a2b3c4d"))
     (ok (versioned-path-p "/assets/fonts/LINESeedJP-Bold.119.3bf1726f.woff2" nil))
@@ -25,7 +25,7 @@
     (ok (not (versioned-path-p "/assets/img/og.jpg" "")))
     (ok (not (versioned-path-p "/assets/img/og.jpg" "x=1")))))
 
-(deftest asset-cache-middleware
+(deftest asset-cache-middleware-test
   (let* ((status 200)
          (literal '(404 (:content-type "text/plain") ("Not Found")))
          (app (funcall (asset-cache-middleware)

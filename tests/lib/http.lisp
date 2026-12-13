@@ -26,7 +26,7 @@
           :query-string nil
           :headers table)))
 
-(deftest set-response-header
+(deftest set-response-header-test
   (let ((*response* (make-response 200 () ())))
     (testing "appends the header to the response"
       (set-response-header :cache-control "private, no-store")
@@ -36,12 +36,12 @@
       (ok (equal '(:cache-control "private, no-store" :link "</a.css>; rel=preload")
                  (response-headers *response*))))))
 
-(deftest set-response-status
+(deftest set-response-status-test
   (let ((*response* (make-response 200 () ())))
     (set-response-status 404)
     (ok (= 404 (response-status *response*)))))
 
-(deftest get-request-header
+(deftest get-request-header-test
   (let ((*request* (make-request (make-env '(("x-koya-webhook-key" . "secret, other"))))))
     (testing "returns the value as it was sent"
       (ok (equal "secret, other" (get-request-header "x-koya-webhook-key"))))
@@ -50,7 +50,7 @@
     (testing "returns nil for a header that was not sent"
       (ok (null (get-request-header "n-request"))))))
 
-(deftest with-request-params
+(deftest with-request-params-test
   (let ((params '((:blog-id . "abc") ("draft-key" . "k"))))
     (testing "binds each name to its param"
       (with-request-params ((blog-id :blog-id nil)

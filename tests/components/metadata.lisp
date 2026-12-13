@@ -5,7 +5,7 @@
                 #:complete-metadata))
 (in-package #:website-tests/components/metadata)
 
-(deftest complete-metadata
+(deftest complete-metadata-test
   (testing "fills in defaults when nothing is supplied"
     (let ((result (complete-metadata nil)))
       (ok (string= "skyizwhite" (getf result :title)))
