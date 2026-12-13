@@ -8,27 +8,26 @@
   (:import-from #:jonathan
                 #:to-json)
   (:import-from #:ningle-actions
-                #:*actions-app*
-                #:*actions-middleware*)
+                #:actions-app
+                #:actions-middleware)
   (:import-from #:ningle-fbr
                 #:set-routes)
   (:import-from #:lack-mw
-                #:with-args
                 #:mw-except
-                #:*accesslog*
-                #:*recovery*
-                #:*mount*
-                #:*static*
-                #:*trim-trailing-slash*)
+                #:accesslog-middleware
+                #:recovery-middleware
+                #:mount-middleware
+                #:static-middleware
+                #:trim-trailing-slash-middleware)
   (:import-from #:shun
                 #:*bypass*
-                #:*mw-shun*)
+                #:shun-middleware)
   (:import-from #:website/lib/http
                 #:set-response-header)
   (:import-from #:website/lib/env
                 #:dev-mode-p)
   (:import-from #:website/lib/asset-cache
-                #:*asset-cache-middleware*)
+                #:asset-cache-middleware)
   (:import-from #:website/document
                 #:~document)
   (:import-from #:website/helper
@@ -36,7 +35,7 @@
   (:export #:*app*))
 (in-package #:website/app)
 
-(defmethod process-response :around ((app (eql *actions-app*)) result)
+(defmethod process-response :around ((app actions-app) result)
   (set-response-header :content-type "text/html; charset=utf-8")
   (call-next-method app (and result (hsx:render-to-string (hsx result)))))
 
@@ -59,14 +58,14 @@
 
 (defparameter *app*
   (builder
-   *accesslog*
-   (with-args *recovery* :dev-mode (dev-mode-p))
-   *trim-trailing-slash*
-   (mw-except '("/assets/*" "/actions/*" "/api/*") *mw-shun*)
-   *asset-cache-middleware*
-   (with-args *static* :path "/assets/" :root "assets/")
-   *actions-middleware*
-   (with-args *mount* "/api" *api-app*)
+   (accesslog-middleware)
+   (recovery-middleware :dev-mode (dev-mode-p))
+   (trim-trailing-slash-middleware)
+   (mw-except '("/assets/.*" "/actions/.*" "/api/.*") (shun-middleware))
+   (asset-cache-middleware)
+   (static-middleware :path "/assets/" :root "assets/")
+   (actions-middleware)
+   (mount-middleware "/api" *api-app*)
    *page-app*))
 
 *app*

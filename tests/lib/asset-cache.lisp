@@ -5,7 +5,7 @@
                 #:*revalidate-cache-control*)
   (:import-from #:website/lib/asset-cache
                 #:*immutable-cache-control*
-                #:*asset-cache-middleware*
+                #:asset-cache-middleware
                 #:versioned-path-p))
 (in-package #:website-tests/lib/asset-cache)
 
@@ -28,7 +28,7 @@
 (deftest asset-cache-middleware
   (let* ((status 200)
          (literal '(404 (:content-type "text/plain") ("Not Found")))
-         (app (funcall *asset-cache-middleware*
+         (app (funcall (asset-cache-middleware)
                        (lambda (env)
                          (setf (getf env :path-info) "/img/x")
                          (case status

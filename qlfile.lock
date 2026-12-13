@@ -1,7 +1,7 @@
 ("quicklisp" .
  (:class qlot/source/dist:source-dist
   :initargs (:distribution "https://beta.quicklisp.org/dist/quicklisp.txt" :%version :latest)
-  :version "2026-01-01"))
+  :version "2026-11-29"))
 ("ningle" .
  (:class qlot/source/ql:source-ql
   :initargs (:%version :latest)
@@ -9,19 +9,19 @@
 ("clack" .
  (:class qlot/source/ql:source-ql
   :initargs (:%version :latest)
-  :version "ql-2025-06-22"))
+  :version "ql-2026-11-29"))
 ("lack" .
  (:class qlot/source/ql:source-ql
   :initargs (:%version :latest)
-  :version "ql-2026-01-01"))
+  :version "ql-2026-11-29"))
 ("http-body" .
  (:class qlot/source/git:source-git
-  :initargs (:remote-url "https://github.com/skyizwhite/http-body.git" :ref "04bac72a6ce972f246b3fff65accc5f100adf853")
-  :version "git-04bac72a6ce972f246b3fff65accc5f100adf853"))
+  :initargs (:remote-url "https://github.com/skyizwhite/http-body.git" :ref "30fe9ebe96fa43a393378eff86e1b5bccdf14950")
+  :version "git-30fe9ebe96fa43a393378eff86e1b5bccdf14950"))
 ("hsx" .
  (:class qlot/source/git:source-git
   :initargs (:remote-url "https://github.com/skyizwhite/hsx.git")
-  :version "git-16c85a2f5d77e1285e427e7659efe7b40dfc17d8"))
+  :version "git-4e74e051fa49edb56620641f8db3b909b6e8f9e1"))
 ("ningle-fbr" .
  (:class qlot/source/git:source-git
   :initargs (:remote-url "https://github.com/skyizwhite/ningle-fbr.git")
@@ -29,15 +29,15 @@
 ("ningle-actions" .
  (:class qlot/source/git:source-git
   :initargs (:remote-url "https://github.com/skyizwhite/ningle-actions.git")
-  :version "git-dded9e78b94113dd64ab341c586b93ac7b9dcc9f"))
+  :version "git-de9a2a68e7f7381c285f9933c87397b3470c1944"))
 ("lack-mw" .
  (:class qlot/source/git:source-git
   :initargs (:remote-url "https://github.com/skyizwhite/lack-mw.git")
-  :version "git-69944d36660924ea904f2f07bfb9629a02f8cc39"))
+  :version "git-e6ba19f974c249b5d3dbf7d940457150090d8a3e"))
 ("shun" .
  (:class qlot/source/git:source-git
   :initargs (:remote-url "https://github.com/skyizwhite/shun.git")
-  :version "git-e10cb27c62a53f6c3b7df9cf54574f21d22b469e"))
+  :version "git-3dc029eb258e572de45d1c3cf2d2a1f9e0987037"))
 ("cl-dotenv" .
  (:class qlot/source/ql:source-ql
   :initargs (:%version :latest)
@@ -45,7 +45,7 @@
 ("local-time" .
  (:class qlot/source/ql:source-ql
   :initargs (:%version :latest)
-  :version "ql-2026-01-01"))
+  :version "ql-2026-11-29"))
 ("access" .
  (:class qlot/source/ql:source-ql
   :initargs (:%version :latest)
@@ -53,11 +53,11 @@
 ("named-readtables" .
  (:class qlot/source/git:source-git
   :initargs (:remote-url "https://github.com/melisgl/named-readtables")
-  :version "git-9b774b51a08124c41881f10b30fb33425a3e6085"))
+  :version "git-d1978a418fa851471b9948eb486404c849d40b5d"))
 ("rove" .
  (:class qlot/source/git:source-git
   :initargs (:remote-url "https://github.com/fukamachi/rove")
-  :version "git-52b04eaa4a079d753fdf49e793a52d5fe1f61836"))
+  :version "git-ad016fa6762debe0dbf8f131c63555353ae5dd42"))
 ("cl-redis" .
  (:class qlot/source/ql:source-ql
   :initargs (:%version :latest)
@@ -65,4 +65,4 @@
 ("koya-sdk" .
  (:class qlot/source/git:source-git
   :initargs (:remote-url "https://github.com/skyizwhite/koya")
-  :version "git-8379b2326ebcd808ca30df55f484458331a01d0e"))
+  :version "git-ce9ff66895b2dd121b26694654841fb36c757756"))

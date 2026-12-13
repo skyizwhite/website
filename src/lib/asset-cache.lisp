@@ -1,12 +1,11 @@
 (defpackage #:website/lib/asset-cache
   (:use #:cl)
   (:import-from #:lack-mw
-                #:with-args
-                #:*cache-control*)
+                #:cache-control-middleware)
   (:import-from #:website/helper
                 #:*revalidate-cache-control*)
   (:export #:*immutable-cache-control*
-           #:*asset-cache-middleware*))
+           #:asset-cache-middleware))
 (in-package #:website/lib/asset-cache)
 
 (defparameter *immutable-cache-control* "public, max-age=31536000, immutable")
@@ -22,8 +21,8 @@
     (and (uiop:string-prefix-p "/assets/" path)
          (versioned-path-p path (getf env :query-string)))))
 
-(defparameter *asset-cache-middleware*
-  (with-args *cache-control*
-    :rules `((versioned-asset-p ,*immutable-cache-control* :status (200 304))
-             ("/assets/" ,*revalidate-cache-control* :status (200 304)))
-    :override t))
+(defun asset-cache-middleware ()
+  (cache-control-middleware
+   :rules `((versioned-asset-p ,*immutable-cache-control* :status (200 304))
+            ("/assets/" ,*revalidate-cache-control* :status (200 304)))
+   :override t))
