@@ -1,5 +1,5 @@
 /assets/fonts/LINESeedJP-Regular.0484e9c9.woff2
-/assets/fonts/LINESeedJP-Regular.8c6d82e4.woff2
+/assets/fonts/LINESeedJP-Regular.14c44b94.woff2
 /assets/fonts/LINESeedJP-Bold.1626a203.woff2
-/assets/fonts/LINESeedJP-Bold.fb56323d.woff2
-/assets/fonts/LINESeedJP-ExtraBold.e211d337.woff2
+/assets/fonts/LINESeedJP-Bold.2bcce51c.woff2
+/assets/fonts/LINESeedJP-ExtraBold.b86a4a27.woff2
