@@ -13,6 +13,7 @@
                 #:*statuses*
                 #:*name-max-length*
                 #:*email-max-length*
+                #:*subject-max-length*
                 #:*message-max-length*
                 #:*email-pattern*)
   (:export #:define-schema))
@@ -50,11 +51,12 @@
 
   (macrolet ((defcontact ()
                `(defmodel contact (:kind :inquiry
-                                   :label name
+                                   :label subject
                                    :statuses ,*statuses*)
                   (name    :text :required t :max-length ,*name-max-length*)
                   (email   :text :max-length ,*email-max-length* :pattern ,*email-pattern*)
                   (topic   :select :required t :options ,*topics*)
+                  (subject :text :required t :max-length ,*subject-max-length*)
                   (message :textarea :required t :max-length ,*message-max-length*)
                   (memo    :textarea :internal t))))
     (defcontact)))

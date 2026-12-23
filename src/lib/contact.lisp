@@ -12,6 +12,7 @@
            #:*statuses*
            #:*name-max-length*
            #:*email-max-length*
+           #:*subject-max-length*
            #:*message-max-length*
            #:*email-pattern*
            #:*honeypot-field*
@@ -36,6 +37,7 @@
 
 (defparameter *name-max-length* 100)
 (defparameter *email-max-length* 254)
+(defparameter *subject-max-length* 100)
 (defparameter *message-max-length* 5000)
 
 (defparameter *email-pattern* "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")
@@ -69,10 +71,12 @@
   (list :name (trim (param params "name"))
         :email (trim (param params "email"))
         :topic (trim (param params "topic"))
-        :message (string-right-trim *whitespace* (or (param params "message") ""))))
+        :subject (trim (param params "subject"))
+        :message (let ((message (string-right-trim *whitespace* (or (param params "message") ""))))
+                   (if (uiop:emptyp (trim message)) "" message))))
 
 (defun validate-contact (contact)
-  (destructuring-bind (&key name email topic message) contact
+  (destructuring-bind (&key name email topic subject message) contact
     (append
      (cond ((uiop:emptyp name)
             (list :name "お名前を入力してください。"))
@@ -86,7 +90,11 @@
             (list :email "メールアドレスの形式が正しくありません。")))
      (unless (member topic *topics* :test #'string=)
        (list :topic "トピックを選択してください。"))
-     (cond ((uiop:emptyp (trim message))
+     (cond ((uiop:emptyp subject)
+            (list :subject "件名を入力してください。"))
+           ((> (length subject) *subject-max-length*)
+            (list :subject (format nil "件名は~a文字以内で入力してください。" *subject-max-length*))))
+     (cond ((uiop:emptyp message)
             (list :message "本文を入力してください。"))
            ((> (length message) *message-max-length*)
             (list :message (format nil "本文は~a文字以内で入力してください。" *message-max-length*)))))))
@@ -99,7 +107,7 @@
           (string-right-trim "/" (koya-url)) (koya-space) model))
 
 (defun submit-contact (contact)
-  (destructuring-bind (&key name email topic message) contact
+  (destructuring-bind (&key name email topic subject message) contact
     (dex:post (inquiry-url 'contact)
               :headers (list (cons "Authorization" (format nil "Bearer ~a" (koya-inquiry-key)))
                              (cons "Content-Type" "application/json")
@@ -107,6 +115,7 @@
               :content (to-json (jobject "data" (apply #'jobject
                                                        "name" name
                                                        "topic" topic
+                                                       "subject" subject
                                                        "message" message
                                                        (and (not (uiop:emptyp email))
                                                             (list "email" email))))))))

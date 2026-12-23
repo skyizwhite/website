@@ -6,6 +6,7 @@
                 #:*topics*
                 #:*name-max-length*
                 #:*email-max-length*
+                #:*subject-max-length*
                 #:*message-max-length*
                 #:*honeypot-field*)
   (:import-from #:website/components/arrow-link
@@ -165,11 +166,20 @@
          :maxlength *email-max-length* :autocomplete "email"
          :optional t :hint "返信をご希望の場合はご記入ください。")
        (~topic-field :value (getf values :topic) :error (getf errors :topic))
+       (~text-field
+         :name "subject" :label "件名" :type "text"
+         :value (getf values :subject) :error (getf errors :subject)
+         :maxlength *subject-max-length* :autocomplete "off")
        (~message-field :value (getf values :message) :error (getf errors :message))
        (div :class "flex justify-end"
          (~submit-button :primary t
            "確認する"
            (~icon-arrow-right :class "size-4")))))))
+
+(defun or-blank (value)
+  (if (uiop:emptyp value)
+      (hsx (span :class "text-subtle" "（未記入）"))
+      value))
 
 (defcomp ~summary-row (&key label children)
   (hsx
@@ -188,12 +198,9 @@
              "送信に失敗しました。時間をおいて再度お試しください。")))
      (dl :class "mt-6 border-t border-base"
        (~summary-row :label "お名前" (getf values :name))
-       (~summary-row :label "メールアドレス"
-         (let ((email (getf values :email)))
-           (if (uiop:emptyp email)
-               (hsx (span :class "text-subtle" "（未記入）"))
-               email)))
+       (~summary-row :label "メールアドレス" (or-blank (getf values :email)))
        (~summary-row :label "トピック" (getf values :topic))
+       (~summary-row :label "件名" (getf values :subject))
        (~summary-row :label "本文" (getf values :message)))
      (loop
        :for (key value) :on values :by #'cddr :collect
