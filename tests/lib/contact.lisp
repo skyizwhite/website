@@ -8,8 +8,7 @@
                 #:*message-max-length*
                 #:email-p
                 #:read-contact
-                #:validate-contact
-                #:spam-p))
+                #:validate-contact))
 (in-package #:website-tests/lib/contact)
 
 (defun valid-contact (&rest overrides)
@@ -48,6 +47,11 @@
   (testing "missing fields become empty strings"
     (ok (equal '(:name "" :email "" :topic "" :subject "" :message "")
                (read-contact nil))))
+  (testing "line breaks in the message become LF"
+    (ok (string= (format nil "a~%b~%c~%d")
+                 (getf (read-contact `(("message" . ,(format nil "a~c~cb~cc~cd"
+                                                             #\Return #\Newline #\Return #\Newline))))
+                       :message))))
   (testing "a message of only blanks becomes empty"
     (ok (string= "" (getf (read-contact `(("message" . ,(format nil "  ~%　"))))
                           :message)))))
@@ -73,10 +77,3 @@
     (ok (getf (validate-contact (valid-contact :name (make-string (1+ *name-max-length*) :initial-element #\a))) :name))
     (ok (getf (validate-contact (valid-contact :subject (make-string (1+ *subject-max-length*) :initial-element #\a))) :subject))
     (ok (getf (validate-contact (valid-contact :message (make-string (1+ *message-max-length*) :initial-element #\a))) :message))))
-
-(deftest spam-p-test
-  (testing "an empty honeypot is not spam"
-    (ok (not (spam-p nil)))
-    (ok (not (spam-p '(("website" . ""))))))
-  (testing "a filled honeypot is spam"
-    (ok (spam-p '(("website" . "https://spam.example"))))))

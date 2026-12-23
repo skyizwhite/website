@@ -7,8 +7,7 @@
                 #:*name-max-length*
                 #:*email-max-length*
                 #:*subject-max-length*
-                #:*message-max-length*
-                #:*honeypot-field*)
+                #:*message-max-length*)
   (:import-from #:website/components/arrow-link
                 #:~arrow-link)
   (:export #:~contact-form
@@ -128,21 +127,12 @@
        value)
      (~error :id (error-id "message") :message error))))
 
-(defcomp ~honeypot (&key value)
-  (hsx
-   (div :aria-hidden "true" :class "absolute -left-[9999px] size-px overflow-hidden"
-     (label :for "contact-website" "Website")
-     (input
-       :id "contact-website" :type "text" :name *honeypot-field* :value value
-       :tabindex "-1" :autocomplete "off"
-       :data-1p-ignore t :data-lpignore "true" :data-bwignore "true"
-       :data-form-type "other"))))
-
 (defcomp ~submit-button (&key formaction primary children)
   (hsx
    (button
      :type "submit"
      :formaction formaction
+     :disabled t
      :n-bind-disabled "$fetching"
      :class (if primary *primary-button-class* *secondary-button-class*)
      children)))
@@ -154,8 +144,7 @@
        "ご相談やご感想などはこちらからお送りください。"
        (br)
        "なお、現在お仕事のご依頼は受け付けておりません。")
-     (div :class "relative grid gap-7"
-       (~honeypot)
+     (div :class "grid gap-7"
        (~text-field
          :name "name" :label "お名前" :type "text"
          :value (getf values :name) :error (getf errors :name)

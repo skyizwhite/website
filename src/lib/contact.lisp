@@ -15,11 +15,9 @@
            #:*subject-max-length*
            #:*message-max-length*
            #:*email-pattern*
-           #:*honeypot-field*
            #:email-p
            #:read-contact
            #:validate-contact
-           #:spam-p
            #:submit-contact))
 (in-package #:website/lib/contact)
 
@@ -41,8 +39,6 @@
 (defparameter *message-max-length* 5000)
 
 (defparameter *email-pattern* "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")
-
-(defparameter *honeypot-field* "website")
 
 (defparameter *whitespace*
   '(#\Space #\Tab #\Newline #\Return #\Page #\Vt #\Ideographic_Space))
@@ -67,12 +63,25 @@
 (defun param (params name)
   (cdr (assoc name params :test #'equal)))
 
+(defun normalize-newlines (value)
+  (with-output-to-string (out)
+    (loop
+      :with length := (length value)
+      :for i :from 0 :below length
+      :for char := (char value i)
+      :do (cond ((char/= char #\Return)
+                 (write-char char out))
+                ((and (< (1+ i) length) (char= (char value (1+ i)) #\Newline)))
+                (t
+                 (write-char #\Newline out))))))
+
 (defun read-contact (params)
   (list :name (trim (param params "name"))
         :email (trim (param params "email"))
         :topic (trim (param params "topic"))
         :subject (trim (param params "subject"))
-        :message (let ((message (string-right-trim *whitespace* (or (param params "message") ""))))
+        :message (let ((message (string-right-trim *whitespace*
+                                                   (normalize-newlines (or (param params "message") "")))))
                    (if (uiop:emptyp (trim message)) "" message))))
 
 (defun validate-contact (contact)
@@ -98,9 +107,6 @@
             (list :message "本文を入力してください。"))
            ((> (length message) *message-max-length*)
             (list :message (format nil "本文は~a文字以内で入力してください。" *message-max-length*)))))))
-
-(defun spam-p (params)
-  (not (uiop:emptyp (param params *honeypot-field*))))
 
 (defun inquiry-url (model)
   (format nil "~a/api/v1/~a/inquiries/~(~a~)"

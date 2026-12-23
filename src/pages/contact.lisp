@@ -8,7 +8,6 @@
   (:import-from #:website/lib/contact
                 #:read-contact
                 #:validate-contact
-                #:spam-p
                 #:submit-contact)
   (:import-from #:website/components/title
                 #:~title)
@@ -49,8 +48,6 @@
 (defaction confirm-contact :post (params)
   (with-nagi-request
     (no-store)
-    (when (spam-p params)
-      (return-from confirm-contact (~contact-done :reply t)))
     (let* ((contact (read-contact params))
            (errors (validate-contact contact)))
       (if errors
@@ -67,8 +64,6 @@
 (defaction send-contact :post (params)
   (with-nagi-request
     (no-store)
-    (when (spam-p params)
-      (return-from send-contact (~contact-done :reply t)))
     (let* ((contact (read-contact params))
            (errors (validate-contact contact)))
       (when errors
