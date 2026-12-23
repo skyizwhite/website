@@ -23,18 +23,15 @@
    (list "Keyoxide"
          "https://keyoxide.org/f39d5b2c951d16732a5cd3528f0c1a22f26d7e62"
          (~icon-key :class "size-5"))
-   (list "GitHub"
-         "https://github.com/skyizwhite"
-         (~icon-github :class "size-5"))
    (list "Status"
          "https://status.skyizwhite.dev"
          (~icon-server :class "size-5"))))
 
-(defparameter *contacts*
+(defparameter *socials*
   (list
-   (list "Email"
-         "mailto:paku@skyizwhite.dev"
-         (~icon-email :class "size-5"))
+   (list "GitHub"
+         "https://github.com/skyizwhite"
+         (~icon-github :class "size-5"))
    (list "Fediverse"
          "https://himagine.club/@skyizwhite"
          (~icon-fediverse :class "size-5"))
@@ -45,7 +42,8 @@
 (defparameter *pages*
   (list
    (list "About" "/about" (~icon-user :class "size-5"))
-   (list "Works" "/works" (~icon-briefcase :class "size-5"))))
+   (list "Works" "/works" (~icon-briefcase :class "size-5"))
+   (list "Contact" "/contact" (~icon-email :class "size-5"))))
 
 (defcomp ~hero ()
   (hsx
@@ -83,10 +81,10 @@
                   (~post-row :id (getf item :id)
                              :title (getf item :title)
                              :published-at (getf item :published-at)))))
-         (~section :heading "Contacts"
+         (~section :heading "Social"
            (ul :class "md:grid md:grid-cols-2 md:gap-x-8"
              (loop
-               :for (name url icon) :in *contacts* :collect
+               :for (name url icon) :in *socials* :collect
                   (~link-row :label name :href url :icon icon :external t))))
          (~section :heading "Links"
            (ul :class "md:grid md:grid-cols-2 md:gap-x-8"

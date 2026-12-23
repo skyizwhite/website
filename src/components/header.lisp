@@ -16,7 +16,8 @@
 (defparameter *menu*
   '(("/about" "about")
     ("/works" "works")
-    ("/blog" "blog")))
+    ("/blog" "blog")
+    ("/contact" "contact")))
 
 (defun current-path-p (href)
   (string= href (request-uri *request*)))

@@ -5,6 +5,7 @@
                "website-tests/api/revalidate"
                "website-tests/components/metadata"
                "website-tests/lib/asset-cache"
+               "website-tests/lib/contact"
                "website-tests/lib/http"
                "website-tests/lib/liked-posts"
                "website-tests/lib/likes"

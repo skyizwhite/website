@@ -8,6 +8,13 @@
   (:import-from #:website/lib/env
                 #:website-url
                 #:dev-mode-p)
+  (:import-from #:website/lib/contact
+                #:*topics*
+                #:*statuses*
+                #:*name-max-length*
+                #:*email-max-length*
+                #:*message-max-length*
+                #:*email-pattern*)
   (:export #:define-schema))
 (in-package #:website/schema)
 
@@ -39,4 +46,15 @@
   (defmodel works (:kind :object
                    :public-url (page-url "/works")
                    :preview-url (page-url "/works" :draft t))
-    (content :richtext)))
+    (content :richtext))
+
+  (macrolet ((defcontact ()
+               `(defmodel contact (:kind :inquiry
+                                   :label name
+                                   :statuses ,*statuses*)
+                  (name    :text :required t :max-length ,*name-max-length*)
+                  (email   :text :max-length ,*email-max-length* :pattern ,*email-pattern*)
+                  (topic   :select :required t :options ,*topics*)
+                  (message :textarea :required t :max-length ,*message-max-length*)
+                  (memo    :textarea :internal t))))
+    (defcontact)))

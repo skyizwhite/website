@@ -7,6 +7,7 @@
            #:koya-space
            #:koya-delivery-key
            #:koya-webhook-key
+           #:koya-inquiry-key
            #:koya-management-key
            #:redis-host
            #:redis-port
@@ -30,6 +31,7 @@
 (env-var koya-space "KOYA_SPACE")
 (env-var koya-delivery-key "KOYA_DELIVERY_KEY")
 (env-var koya-webhook-key "KOYA_WEBHOOK_KEY")
+(env-var koya-inquiry-key "KOYA_INQUIRY_KEY")
 (env-var koya-management-key "KOYA_MANAGEMENT_KEY")
 (env-var redis-host "REDIS_HOST")
 (env-var redis-port "REDIS_PORT")

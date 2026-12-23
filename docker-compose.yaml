@@ -12,6 +12,7 @@ services:
       KOYA_SPACE: ${KOYA_SPACE}
       KOYA_DELIVERY_KEY: ${KOYA_DELIVERY_KEY}
       KOYA_WEBHOOK_KEY: ${KOYA_WEBHOOK_KEY}
+      KOYA_INQUIRY_KEY: ${KOYA_INQUIRY_KEY}
       REDIS_HOST: redis
       REDIS_PORT: "6379"
     depends_on:
