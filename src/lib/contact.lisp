@@ -22,7 +22,7 @@
 (in-package #:website/lib/contact)
 
 (defparameter *topics*
-  '("Himagineについて"
+  '("Himagineに関するご相談"
     "コンテンツの訂正・削除のご依頼"
     "ご意見・ご感想"
     "その他"))
