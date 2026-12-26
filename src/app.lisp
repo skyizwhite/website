@@ -49,13 +49,16 @@
 
 (defparameter *api-app* (make-instance 'ningle:app))
 
+(defparameter *trial-app* (make-instance 'ningle:app))
+
 (defun install-routes ()
   (let ((places (list (cons *page-app* "pages")
                       (cons *api-app* "api"))))
     (asdf/session:with-asdf-session ()
       (loop
         :for (nil . dir) :in places
-        :do (set-routes (make-instance 'ningle:app) :system :website :dir dir))
+        :do (clear-routing-rules *trial-app*)
+            (set-routes *trial-app* :system :website :dir dir))
       (loop
         :for (app . dir) :in places
         :do (clear-routing-rules app)
