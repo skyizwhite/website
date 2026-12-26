@@ -28,7 +28,8 @@
 (defun define-schema ()
   (clear-schema)
   (unless (dev-mode-p)
-    (defwebhooks (webhook "revalidate" (revalidate-url))))
+    (defwebhooks (webhook "revalidate" (revalidate-url)
+                          :fields '((blog) (about) (works)))))
 
   (defmodel blog (:kind :list
                   :label title
