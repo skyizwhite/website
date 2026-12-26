@@ -70,3 +70,7 @@
  (:class qlot/source/git:source-git
   :initargs (:remote-url "https://github.com/skyizwhite/koya")
   :version "git-2019ca5e25e5a0c5e496a2a94e29c25f740d953f"))
+("cl-mcp" .
+ (:class qlot/source/git:source-git
+  :initargs (:remote-url "https://github.com/cl-ai-project/cl-mcp")
+  :version "git-e2adbe35839ff65563530c820d6e536eddc80514"))

@@ -2,7 +2,8 @@
   (:use #:cl
         #:hsx)
   (:import-from #:ningle
-                #:process-response)
+                #:process-response
+                #:clear-routing-rules)
   (:import-from #:lack
                 #:builder)
   (:import-from #:jonathan
@@ -32,7 +33,10 @@
                 #:~document)
   (:import-from #:website/helper
                 #:preload-link)
-  (:export #:*app*))
+  (:export #:*app*
+           #:*page-app*
+           #:*api-app*
+           #:install-routes))
 (in-package #:website/app)
 
 (defmethod process-response :around ((app actions-app) result)
@@ -42,15 +46,27 @@
 (setf *bypass* (dev-mode-p))
 
 (defparameter *page-app* (make-instance 'ningle:app))
-(set-routes *page-app* :system :website :dir "pages")
+
+(defparameter *api-app* (make-instance 'ningle:app))
+
+(defun install-routes ()
+  (let ((places (list (cons *page-app* "pages")
+                      (cons *api-app* "api"))))
+    (asdf/session:with-asdf-session ()
+      (loop
+        :for (nil . dir) :in places
+        :do (set-routes (make-instance 'ningle:app) :system :website :dir dir))
+      (loop
+        :for (app . dir) :in places
+        :do (clear-routing-rules app)
+            (set-routes app :system :website :dir dir)))))
+
+(install-routes)
 
 (defmethod process-response :around ((app (eql *page-app*)) result)
   (set-response-header :content-type "text/html; charset=utf-8")
   (set-response-header :link (preload-link))
   (call-next-method app (hsx:render-to-string (hsx (~document result)))))
-
-(defparameter *api-app* (make-instance 'ningle:app))
-(set-routes *api-app* :system :website :dir "api")
 
 (defmethod process-response :around ((app (eql *api-app*)) result)
   (set-response-header :content-type "application/json; charset=utf-8")

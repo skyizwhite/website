@@ -13,3 +13,6 @@ mise.toml
 .github/
 README.md
 .gitignore
+.mcp.json
+AGENTS.md
+CLAUDE.md

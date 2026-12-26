@@ -3,13 +3,17 @@
   (:use #:cl)
   (:import-from #:clack)
   (:import-from #:website/app
-                #:*app*)
+                #:*app*
+                #:install-routes)
   (:import-from #:shun
                 #:renew-build-id)
   (:import-from #:website/koya
                 #:deploy-schema)
   (:import-from #:website/lib/cms
                 #:use-koya-space)
+  (:import-from #:website/lib/startup
+                #:check-port-free
+                #:wait-for-answer)
   (:export #:start
            #:stop
            #:reload
@@ -17,7 +21,7 @@
            #:save-executable))
 (in-package #:website)
 
-(defparameter *server* nil)
+(defvar *server* nil)
 
 (defun start ()
   (when *server*
@@ -25,11 +29,16 @@
       (restart-server ()
         :report "Restart the server"
         (stop))))
+  (check-port-free "localhost" 3000)
   (use-koya-space)
   (setf *server* (clack:clackup *app*
                                 :server :hunchentoot
                                 :address "localhost"
-                                :port 3000)))
+                                :port 3000))
+  (unless (wait-for-answer "http://localhost:3000/api/health")
+    (stop)
+    (error "The server did not answer on localhost:3000."))
+  *server*)
 
 (defun stop ()
   (when *server*
@@ -39,7 +48,8 @@
 
 (defun reload ()
   (stop)
-  (ql:quickload :website/app)
+  (ql:quickload :website)
+  (install-routes)
   (start))
 
 (defun serve ()

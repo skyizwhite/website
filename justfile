@@ -27,6 +27,12 @@ install:
     @echo "cn-font-split is ready in {{ cfs_lib }}"
     @echo "Installing qlot dependencies..."
     @qlot install
+    @echo "Compiling cl-mcp..."
+    @qlot exec sbcl --noinform --non-interactive --eval '(ql:quickload (list :cl-mcp :cl-mcp/worker) :silent t)'
+
+# Run the tests in a new process
+test:
+    @qlot exec sbcl --noinform --non-interactive --eval '(ql:quickload :website-tests :silent t)' --eval '(uiop:quit (if (rove:run :website-tests :style :dot) 0 1))'
 
 # Start TailwindCSS in watch mode for automatic rebuilds
 watch:

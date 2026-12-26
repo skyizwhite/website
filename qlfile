@@ -15,3 +15,4 @@ git named-readtables https://github.com/melisgl/named-readtables
 git rove https://github.com/fukamachi/rove
 ql cl-redis
 git koya-sdk https://github.com/skyizwhite/koya
+git cl-mcp https://github.com/cl-ai-project/cl-mcp
