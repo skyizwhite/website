@@ -29,7 +29,7 @@
 ("ningle-fbr" .
  (:class qlot/source/git:source-git
   :initargs (:remote-url "https://github.com/skyizwhite/ningle-fbr.git")
-  :version "git-efd0f07c5f843d5ac5abdf3d9dd6c6c526981cea"))
+  :version "git-9df4064827e73dffa4f3ea7a5dc91b8d3b241d65"))
 ("ningle-actions" .
  (:class qlot/source/git:source-git
   :initargs (:remote-url "https://github.com/skyizwhite/ningle-actions.git")

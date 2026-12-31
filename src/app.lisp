@@ -2,8 +2,7 @@
   (:use #:cl
         #:hsx)
   (:import-from #:ningle
-                #:process-response
-                #:clear-routing-rules)
+                #:process-response)
   (:import-from #:lack
                 #:builder)
   (:import-from #:jonathan
@@ -49,20 +48,9 @@
 
 (defparameter *api-app* (make-instance 'ningle:app))
 
-(defparameter *trial-app* (make-instance 'ningle:app))
-
 (defun install-routes ()
-  (let ((places (list (cons *page-app* "pages")
-                      (cons *api-app* "api"))))
-    (asdf/session:with-asdf-session ()
-      (loop
-        :for (nil . dir) :in places
-        :do (clear-routing-rules *trial-app*)
-            (set-routes *trial-app* :system :website :dir dir))
-      (loop
-        :for (app . dir) :in places
-        :do (clear-routing-rules app)
-            (set-routes app :system :website :dir dir)))))
+  (set-routes *page-app* :system :website :dir "pages")
+  (set-routes *api-app* :system :website :dir "api"))
 
 (install-routes)
 
