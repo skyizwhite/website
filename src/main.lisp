@@ -31,7 +31,7 @@
         (stop))))
   (check-port-free "localhost" 3000)
   (use-koya-space)
-  (setf *server* (clack:clackup *app*
+  (setf *server* (clack:clackup (lambda (env) (funcall *app* env))
                                 :server :hunchentoot
                                 :address "localhost"
                                 :port 3000))
@@ -47,10 +47,8 @@
     (setf *server* nil)))
 
 (defun reload ()
-  (stop)
   (ql:quickload :website)
-  (install-routes)
-  (start))
+  (install-routes))
 
 (defun serve ()
   (renew-build-id)
