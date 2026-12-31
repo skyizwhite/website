@@ -11,7 +11,8 @@
                 #:actions-app
                 #:actions-middleware)
   (:import-from #:ningle-fbr
-                #:set-routes)
+                #:set-routes
+                #:with-shared-session)
   (:import-from #:lack-mw
                 #:mw-except
                 #:accesslog-middleware
@@ -49,8 +50,9 @@
 (defparameter *api-app* (make-instance 'ningle:app))
 
 (defun install-routes ()
-  (set-routes *page-app* :system :website :dir "pages")
-  (set-routes *api-app* :system :website :dir "api"))
+  (with-shared-session
+    (set-routes *page-app* :system :website :dir "pages")
+    (set-routes *api-app* :system :website :dir "api")))
 
 (install-routes)
 
