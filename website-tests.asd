@@ -3,7 +3,6 @@
   :pathname "tests"
   :depends-on ("rove"
                "website-tests/api/revalidate"
-               "website-tests/app"
                "website-tests/components/metadata"
                "website-tests/lib/asset-cache"
                "website-tests/lib/contact"
